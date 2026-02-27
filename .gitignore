@@ -12,3 +12,4 @@ templates/*.png
 templates/*.jpg
 *.xlsx
 .DS_Store
+inventory-closet/

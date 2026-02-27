@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="section">
+    <h2>1. Generate Certificates (no email)</h2>
+    <p class="info-text">
+        This tool will generate personalized certificate PDFs for each student.
+        No emails are sent — you will download the certificates as a ZIP file,
+        with each file named after the student in your Excel sheet.
+    </p>
+</div>
+
+<div class="section">
+    <h2>2. Upload Files</h2>
+    <div class="upload-group">
+        <div class="form-group">
+            <label for="template_file">Certificate Template (PDF or PNG/JPG):</label>
+            <input type="file" id="template_file" accept=".pdf,.png,.jpg,.jpeg">
+        </div>
+        <div class="form-group">
+            <label for="excel_file">Excel with Participants (Name required, other columns optional):</label>
+            <input type="file" id="excel_file" accept=".xlsx,.xls">
+        </div>
+        <div class="form-group">
+            <label for="font_file">Custom Font (optional, .ttf / .otf):</label>
+            <input type="file" id="font_file" accept=".ttf,.otf,.ttc">
+        </div>
+        <button id="upload_btn" class="btn btn-primary">Upload & Validate</button>
+    </div>
+    <div id="upload_status" class="status-message"></div>
+    <div id="participants_table" style="display: none;">
+        <h3>Participants Preview</h3>
+        <table id="participants_data"></table>
+    </div>
+</div>
+
+<div class="section" id="config_section" style="display: none;">
+    <h2>3. Template Configuration</h2>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name_x">Name X Position:</label>
+            <input type="number" id="name_x" step="10" value="0">
+        </div>
+        <div class="form-group">
+            <label for="name_y">Name Y Position:</label>
+            <input type="number" id="name_y" step="10" value="0">
+        </div>
+        <div class="form-group">
+            <label for="font_size">Font Size:</label>
+            <input type="number" id="font_size" min="8" max="120" value="48">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="font_family">Font Family:</label>
+            <select id="font_family">
+                <option value="system-helvetica">Helvetica (default)</option>
+                <option value="system-times">Times</option>
+                <option value="system-courier">Courier</option>
+                <option value="custom">Custom uploaded font</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label><input type="checkbox" id="font_bold"> Bold</label>
+        </div>
+        <div class="form-group">
+            <label><input type="checkbox" id="font_italic"> Italic</label>
+        </div>
+        <div class="form-group">
+            <label><input type="checkbox" id="font_underline"> Underline</label>
+        </div>
+    </div>
+    <div id="template_size_info" class="info-message"></div>
+</div>
+
+<div id="preview_image_wrapper" style="display: none; margin-top: 10px;">
+    <p class="info-text">Click on the template image to set where the participant name should appear.</p>
+    <img id="template_preview" src="" alt="Template preview" style="max-width: 100%; border: 1px solid #ccc; cursor: crosshair;">
+</div>
+
+<div class="section" id="mapping_section" style="display: none;">
+    <h2>4. Placeholder Mapping</h2>
+    <p class="info-text">Excel columns map to template placeholders. Only Name is required; other columns are optional extras you can print on the certificate.</p>
+    <table class="mapping-table">
+        <thead>
+            <tr>
+                <th>Excel Column</th>
+                <th>Placeholder</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Name</td><td>{{NAME}}</td></tr>
+            <tr><td>Email</td><td>{{EMAIL}}</td></tr>
+            <tr><td>Event</td><td>{{EVENT}}</td></tr>
+            <tr><td>Date</td><td>{{DATE}}</td></tr>
+            <tr><td>CustomText</td><td>{{CUSTOM}}</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section" id="actions_section" style="display: none;">
+    <h2>5. Generate Certificates</h2>
+    <p class="info-text">
+        When you click the button below, certificates will be generated for all students
+        in the uploaded Excel file. You’ll download them as a single ZIP file.
+    </p>
+    <div class="button-group">
+        <button id="preview_btn" class="btn btn-secondary">Preview First Certificate</button>
+        <button id="send_all_btn" class="btn btn-primary">Generate All Certificates (ZIP Download)</button>
+    </div>
+    <div id="progress_container" style="display: none;">
+        <div class="progress-bar">
+            <div id="progress_fill" class="progress-fill"></div>
+        </div>
+        <div id="progress_status" class="status-message"></div>
+    </div>
+    <div id="results_container" style="display: none;">
+        <h3>Results</h3>
+        <div id="results_summary" class="status-message"></div>
+        <table id="results_table" class="results-table"></table>
+    </div>
+</div>
+{% endblock %}

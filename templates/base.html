@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Certificate Studio{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-bg">
+        <div class="container">
+            <header class="app-header">
+                <div class="app-header-left">
+                    <div class="logo-circle">CS</div>
+                    <div>
+                        <h1 class="app-title">Certificate Studio</h1>
+                        <p class="app-subtitle">
+                            Upload a template and Excel list, then download beautiful, personalized certificates in one click.
+                        </p>
+                    </div>
+                </div>
+            </header>
+            <main>
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="app-footer">
+                <span>Built for quick student certificates · Runs locally</span>
+            </footer>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
